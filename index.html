@@ -657,9 +657,11 @@ body.imersivo .nav{transform:translateY(-100%);opacity:0;pointer-events:none}
   const N=117,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
   let dir='',imgs=[],cur=-1,tgt=0,shown=0,raf=0,lastF=-1;
-  function setDir(){const d=matchMedia('(max-width:860px)').matches?'v':'h';if(d===dir)return;const first=!dir;dir=d;lastF='';if(!first)return;imgs=[];
+  const sets={};
+  function setDir(){const d=matchMedia('(max-width:860px)').matches?'v':'h';if(d===dir)return;dir=d;lastF='';
+    if(sets[d]){imgs=sets[d];return}imgs=sets[d]=[];const pasta=d==='h'?'w':'v'; // computador: vídeo horizontal · celular: vertical
     const order=[1,N];for(let i=2;i<N;i++)order.push(i);
-    order.forEach(i=>{const im=new Image();im.decoding='async';im.src=`vinho/v/${String(i).padStart(3,'0')}.jpg`;im.onload=()=>paint(cl((shown-.08)/.82)*(N-1),true);imgs[i-1]=im});}
+    order.forEach(i=>{const im=new Image();im.decoding='async';im.src=`vinho/${pasta}/${String(i).padStart(3,'0')}.jpg`;im.onload=()=>{if(sets[dir]===imgs)paint(cl((shown-.08)/.82)*(N-1),true)};imgs[i-1]=im});}
   function size(){const r=cv.getBoundingClientRect(),dp=Math.min(2,devicePixelRatio||1);cv.width=Math.round(r.width*dp);cv.height=Math.round(r.height*dp);lastF='';}
   const ok=im=>im&&im.complete&&im.naturalWidth;
   function near(f){for(let d=0;d<N;d++){if(ok(imgs[f-d]))return f-d;if(ok(imgs[f+d]))return f+d}return -1}
@@ -669,13 +671,11 @@ body.imersivo .nav{transform:translateY(-100%);opacity:0;pointer-events:none}
     const key=k+t.toFixed(2);if(key===lastF&&!force)return;lastF=key;
     const im=imgs[k],W=cv.width,H=cv.height,iw=im.naturalWidth,ih=im.naturalHeight;let s,x,y;
     ctx.globalCompositeOperation='source-over';ctx.globalAlpha=1;
-    if(dir==='h'){ // computador: vídeo vertical em pé à direita, com as bordas a desfazer-se no fundo
-      ctx.clearRect(0,0,W,H);s=H/ih*1.04;x=W*.66-iw*s/2;y=(H-ih*s)*.35;
+    if(dir==='h'){ // computador: vídeo horizontal em tela cheia, com a taça deslocada para a direita (texto à esquerda)
+      s=Math.max(W/iw,H/ih)*1.16;x=Math.min(0,Math.max(W-iw*s,W*.6-iw*s*.5));y=(H-ih*s)*.55;
     }else{s=Math.max(W/iw,H/ih);x=(W-iw*s)/2;y=Math.min(0,(H-ih*s)*.15);}
     ctx.drawImage(im,x,y,iw*s,ih*s);
     const nx=imgs[k+1];if(t>.02&&k===f&&ok(nx)){ctx.globalAlpha=t;ctx.drawImage(nx,x,y,iw*s,ih*s);ctx.globalAlpha=1}
-    if(dir==='h'){const w=iw*s,g=ctx.createLinearGradient(x,0,x+w,0);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(.22,'#000');g.addColorStop(.78,'#000');g.addColorStop(1,'rgba(0,0,0,0)');
-      ctx.globalCompositeOperation='destination-in';ctx.fillStyle=g;ctx.fillRect(0,0,W,H);ctx.globalCompositeOperation='source-over';}
   }
   const intro=document.getElementById('hintro'),rail=[...sec.querySelectorAll('.rail span')],cta=sec.querySelector('.cta');
   function draw(p){
