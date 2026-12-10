@@ -203,7 +203,7 @@ footer .brand{font-size:21px}
       <a href="#vinhos">Vinhos</a>
       <a href="#happy">Happy hour</a>
       <a href="#visite">Como chegar</a>
-      <a href="https://loreny17.github.io/Taberna-cardapio/">Cardápio</a>
+      <a href="/cardapio">Cardápio</a>
       <a class="btn pri" href="https://wa.me/5541998163838?text=Ol%C3%A1!%20Quero%20reservar%20uma%20mesa." target="_blank" rel="noopener">Reservar mesa</a>
     </div>
   </div>
@@ -216,7 +216,7 @@ footer .brand{font-size:21px}
     <h1>Taberna <i>Lusitana</i></h1>
     <p>Comida portuguesa para partilhar, preparada na hora e pensada para harmonizar com os nossos próprios vinhos.</p>
     <div class="acts">
-      <a class="btn pri" href="https://loreny17.github.io/Taberna-cardapio/">Ver cardápio</a>
+      <a class="btn pri" href="/cardapio">Ver cardápio</a>
       <a class="btn sec" href="https://wa.me/5541998163838?text=Ol%C3%A1!%20Quero%20reservar%20uma%20mesa." target="_blank" rel="noopener">Reservar mesa</a>
     </div>
   </div>
@@ -247,7 +247,7 @@ footer .brand{font-size:21px}
     <div class="wrap">
       <div class="head rv">
         <div class="t"><span class="eyebrow">Os favoritos</span><h2>O que não pode <em>faltar na mesa</em></h2></div>
-        <a class="btn line" href="https://loreny17.github.io/Taberna-cardapio/">Ver cardápio completo →</a>
+        <a class="btn line" href="/cardapio">Ver cardápio completo →</a>
       </div>
       <div class="dishes" id="dishes"></div>
     </div>
@@ -408,7 +408,7 @@ footer .brand{font-size:21px}
     {s:"Harmonização",t:"Harmonização & Prova WOW",d:"Cocktail vínico, Branco Premium, Tinto Reserva e Porto Premium ao longo da refeição.",p:"R$ 139,00 por pessoa"},
     {s:"Com reserva",t:"Fondue de Carnes, Queijos e Doces",d:"Uma experiência diferente, disponível com reserva feita no dia anterior.",p:"a partir de R$ 179,00"}
   ];
-  document.getElementById('dishes').innerHTML=PRATOS.map(p=>`<a class="dish rv${p.big?' big':''}" href="https://loreny17.github.io/Taberna-cardapio/"><img src="${esc(p.foto)}" alt="" loading="lazy"><div><b>${esc(p.nome)}</b><span>${esc(p.preco)}</span></div></a>`).join('');
+  document.getElementById('dishes').innerHTML=PRATOS.map(p=>`<a class="dish rv${p.big?' big':''}" href="/cardapio"><img src="${esc(p.foto)}" alt="" loading="lazy"><div><b>${esc(p.nome)}</b><span>${esc(p.preco)}</span></div></a>`).join('');
   document.getElementById('rotas').innerHTML=ROTAS.map(r=>`<div class="rota rv"><svg viewBox="0 0 24 24" aria-hidden="true">${r.i}</svg><b>${esc(r.n)}</b><span>${esc(r.d)}</span></div>`).join('');
   document.getElementById('exps').innerHTML=EXPS.map(e=>`<article class="exp rv"><small>${esc(e.s)}</small><h3>${esc(e.t)}</h3><p>${esc(e.d)}</p><span class="price">${esc(e.p)}</span></article>`).join('');
 
