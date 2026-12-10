@@ -123,12 +123,29 @@ a{color:inherit}
 @media (min-width:860px){.dishes{grid-template-columns:repeat(4,minmax(0,1fr))}.dish.big{grid-column:span 2;grid-row:span 2;aspect-ratio:auto}}
 
 /* rotas */
-.rotas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:36px}
-.rota{padding:24px 20px;border-radius:18px;background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px rgba(212,189,148,.2);display:grid;gap:8px}
-.rota svg{width:34px;height:34px;color:var(--bege)}
-.rota b{font-family:var(--serif);font-size:26px;font-weight:700;color:#fff}
+/* Rotas de Sabores: rota desenhada na rolagem */
+.rotas{position:relative;display:grid;grid-template-columns:1fr;gap:42px;margin-top:48px;padding:10px 0 10px 64px}
+.rotas svg.trail{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.trail .base{fill:none;stroke:rgba(212,189,148,.16);stroke-width:1.5;stroke-dasharray:2 7;stroke-linecap:round}
+.trail .ink{fill:none;stroke:var(--bege);stroke-width:2;stroke-linecap:round}
+.trail .pen{fill:#fff;filter:drop-shadow(0 0 8px rgba(255,230,180,.9))}
+.rota{position:relative;display:grid;gap:8px;align-content:start;align-self:start;opacity:.28;transform:translateY(10px);transition:opacity .6s ease,transform .6s ease}
+.rota.on{opacity:1;transform:none}
+.rota .pin{position:absolute;left:-64px;top:2px;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#2b2927;box-shadow:inset 0 0 0 1.5px rgba(212,189,148,.35);transition:background .5s,box-shadow .5s,transform .5s}
+.rota.on .pin{background:var(--bege);box-shadow:0 0 0 6px rgba(212,189,148,.12),0 0 28px rgba(212,189,148,.45);transform:scale(1.06)}
+.rota .pin svg{width:20px;height:20px;color:var(--bege);transition:color .5s}
+.rota.on .pin svg{color:#2b2927}
+.rota small{font-size:11.5px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--bege)}
+.rota b{font-family:var(--serif);font-size:30px;font-weight:700;color:#fff;line-height:1.05}
 .rota span{font-size:14.5px;color:#cfc4b2}
-@media (min-width:860px){.rotas{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (min-width:860px){
+  .rotas{grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;padding:0;margin-top:64px}
+  .rota{padding-top:74px;text-align:center;justify-items:center}
+  .rota:nth-child(odd of .rota){margin-top:70px}
+  .rota .pin{left:50%;top:0;margin-left:-26px;width:52px;height:52px}
+  .rota .pin svg{width:24px;height:24px}
+}
+@media (prefers-reduced-motion:reduce){.rota{opacity:1;transform:none}}
 
 /* experiências */
 .exps{display:grid;gap:14px}
@@ -139,14 +156,34 @@ a{color:inherit}
 .exp .price{font-family:var(--display);font-weight:800;font-size:17px;margin-top:auto}
 @media (min-width:860px){.exps{grid-template-columns:repeat(3,minmax(0,1fr))}}
 
-/* happy hour */
+/* happy hour: carrossel de combos */
 .hh{position:relative;overflow:hidden;border-radius:24px;background:var(--terra);color:#fff;display:grid}
 .hh .txt{padding:clamp(28px,5vw,56px);display:grid;gap:16px;align-content:center}
 .hh h2{color:#fff}
-.hh p{color:#f6e2d6;font-size:16.5px}
-.hh img{width:100%;height:100%;object-fit:cover;display:block;max-height:420px}
-.hh .btn{background:#fff;color:var(--terra);justify-self:start}
-@media (min-width:860px){.hh{grid-template-columns:1.1fr 1fr}.hh img{max-height:none}}
+.hh .note{color:#f6e2d6;font-size:14px;margin:0}
+.hh .combo{display:grid;gap:8px;padding:20px 0 4px;border-top:1px solid rgba(255,255,255,.28);transition:opacity .35s ease,transform .35s ease}
+.hh .combo.out{opacity:0;transform:translateY(10px)}
+.hh .combo small{font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#f3d7c6}
+.hh .combo h3{margin:0;font-family:var(--serif);font-weight:700;font-size:clamp(30px,3.4vw,40px);line-height:1.05;color:#fff}
+.hh .combo p{margin:0;color:#f6e2d6;font-size:16.5px}
+.hh .price{font-family:var(--serif);font-weight:700;font-size:clamp(34px,4vw,44px);line-height:1;color:#fff}
+.hh .price span{font-size:.5em;font-weight:600;margin-right:4px;color:#f3d7c6}
+.hh .acts{display:flex;flex-wrap:wrap;align-items:center;gap:14px 18px;margin-top:6px}
+.hh .btn{background:#fff;color:var(--terra)}
+.hh .ctl{display:flex;align-items:center;gap:10px}
+.hh .ctl button{width:42px;height:42px;border-radius:50%;border:0;background:rgba(255,255,255,.16);color:#fff;font-size:20px;line-height:1;cursor:pointer;display:grid;place-items:center;transition:background .2s}
+.hh .ctl button:hover{background:rgba(255,255,255,.3)}
+.hh .dots{display:flex;gap:6px}
+.hh .dots i{width:22px;height:3px;border-radius:2px;background:rgba(255,255,255,.3);overflow:hidden;position:relative}
+.hh .dots i.on::after{content:"";position:absolute;inset:0;background:#fff;transform-origin:left;animation:hhbar var(--dur,6s) linear forwards}
+.hh.paused .dots i.on::after{animation-play-state:paused}
+@keyframes hhbar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.hh .slides{position:relative;aspect-ratio:4/5;background:#1b1a19;overflow:hidden;touch-action:pan-y}
+.hh .slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;opacity:0;transform:scale(1.06) translateX(var(--dx,4%));transition:opacity .9s ease,transform 1.4s cubic-bezier(.2,.7,.2,1)}
+.hh .slides img.on{opacity:1;transform:none;z-index:1}
+@media (min-width:860px){.hh{grid-template-columns:1.1fr 1fr}}
+@media (max-width:859px){.hh .slides{order:-1}}
+@media (prefers-reduced-motion:reduce){.hh .slides img,.hh .combo{transition:none}.hh .dots i.on::after{animation:none;transform:none}}
 
 /* visite */
 .visit{display:grid;gap:28px;align-items:center}
@@ -201,6 +238,101 @@ footer .brand{font-size:21px}
   .pin{animation:bob 2.4s ease-in-out infinite}
   @keyframes bob{0%,100%{translate:0 0}50%{translate:0 -6px}}
 }
+
+/* ===== História imersiva: vinho servindo em tela cheia ===== */
+.hist{position:relative;height:480vh;background:#0e0d0b;color:#efe6d6}
+.hist .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.hist .stage{background:#0e0d0b url(vinho/fundo.jpg) center/cover no-repeat}
+.hist canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+@media (max-width:860px){.hist .stage{background-image:none}}
+.hist .shade{position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(90deg,rgba(10,9,7,.94) 0%,rgba(10,9,7,.72) 30%,rgba(10,9,7,0) 56%,rgba(10,9,7,0) 85%,rgba(10,9,7,.25) 100%),
+             radial-gradient(120% 95% at 60% 55%,transparent 50%,rgba(8,7,5,.9) 100%),
+             linear-gradient(180deg,#0e0d0b 0%,transparent 16%,transparent 84%,#0e0d0b 100%)}
+.hist .grain{position:absolute;inset:-50%;pointer-events:none;opacity:.07;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain 1.2s steps(6) infinite}
+@keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-3%)}60%{transform:translate(-2%,-1%)}80%{transform:translate(3%,3%)}100%{transform:translate(0,0)}}
+/* abertura */
+.hist .intro{position:absolute;inset:0;display:grid;place-content:center;text-align:center;gap:18px;padding:24px;background:radial-gradient(60% 60% at 50% 50%,rgba(14,13,11,.55),rgba(14,13,11,.92));transition:opacity .2s linear}
+.hist .intro small{font-size:12px;font-weight:700;letter-spacing:.32em;text-transform:uppercase;color:var(--bege)}
+.hist .intro h1{font-family:var(--serif);font-weight:700;color:#fff;font-size:clamp(58px,11vw,132px);line-height:.92;margin:0;text-shadow:0 4px 40px rgba(0,0,0,.6)}.hist .intro h1 em{color:var(--bege);font-weight:500}
+.hist .intro .iacts{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:8px}.hist .intro .btn.line{color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.45);background:transparent}
+.hist .intro p{margin:0;color:#cfc4b2;font-size:15px;letter-spacing:.04em}
+.hist .intro .cue{justify-self:center;width:1px;height:56px;margin-top:10px;background:linear-gradient(var(--bege),transparent);animation:cue 2s ease-in-out infinite;transform-origin:top}
+@keyframes cue{0%{transform:scaleY(0);opacity:1}60%{transform:scaleY(1);opacity:1}100%{transform:scaleY(1);opacity:0}}
+/* capítulos */
+.hist .chs{position:absolute;left:max(24px,calc((100vw - 1120px)/2 + 20px));top:50%;transform:translateY(-50%);width:min(460px,40vw);height:440px}
+.hist .ch{position:absolute;inset:0;display:grid;align-content:center;gap:18px;pointer-events:none}
+.hist .ch .n{font-family:var(--serif);font-size:20px;letter-spacing:0;color:#fff;font-weight:700;margin-right:-2px}
+.hist .ch .numx{position:absolute;left:-6px;top:50%;transform:translateY(-118%);font-family:var(--serif);font-weight:700;font-size:clamp(120px,14vw,190px);line-height:1;color:transparent;-webkit-text-stroke:1px rgba(212,189,148,.22);opacity:0;transition:opacity 1s ease,transform 1.2s cubic-bezier(.2,.7,.2,1);z-index:-1}
+.hist .ch.on .num{opacity:1;transform:translateY(-104%)}
+.hist .ch small{font-size:12px;font-weight:700;letter-spacing:.26em;text-transform:uppercase;color:var(--bege);display:flex;align-items:center;gap:12px;opacity:0;transition:opacity .6s ease}
+.hist .ch small::before{content:"";width:0;height:1px;background:var(--bege);transition:width .9s cubic-bezier(.2,.7,.2,1)}
+.hist .ch.on small{opacity:1}.hist .ch.on small::before{width:36px}
+.hist .ch h2{color:#fff;font-size:clamp(40px,4.8vw,64px);line-height:1.02;text-shadow:0 2px 30px rgba(0,0,0,.6);clip-path:inset(0 0 100% 0);transform:translateY(30px);transition:clip-path 1s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1)}
+.hist .ch.on h2{clip-path:inset(-10% -5% -20% -5%);transform:none;transition-delay:.1s}
+.hist .ch h2 em{color:var(--bege)}
+.hist .ch p{font-size:17.5px;line-height:1.8;color:#e9dfcf;margin:0;text-shadow:0 1px 18px rgba(0,0,0,.7)}
+.hist .ch p{opacity:0;transform:translateY(14px);transition:opacity .7s ease .25s,transform .7s ease .25s}
+.hist .ch.on p{opacity:1;transform:none}
+.hist .ch:not(.on) p{transition-delay:0s;transition-duration:.3s}
+.hist .ch .cta{justify-self:start;margin-top:8px;opacity:0;transform:translateY(12px);transition:opacity .6s,transform .6s;pointer-events:none}
+.hist .ch .cta.on{opacity:1;transform:none;pointer-events:auto}
+/* trilho de progresso */
+.hist .rail{position:absolute;right:max(24px,calc((100vw - 1120px)/2 + 20px));top:50%;transform:translateY(-50%);display:grid;gap:26px;padding-right:18px;border-right:1px solid rgba(255,255,255,.14);transition:opacity .5s}
+.hist .rail::after{content:"";position:absolute;right:-1px;top:0;width:1px;height:calc(var(--p,0)*100%);background:var(--bege)}
+.hist .rail span{font-size:11.5px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:rgba(239,230,214,.35);text-align:right;transition:color .4s}
+.hist .rail span.on{color:#fff}
+.hist .bar{display:none}
+/* menu some enquanto a história está na tela */
+.nav{transition:background .3s,box-shadow .3s,transform .5s ease,opacity .5s}
+body.imersivo .nav{transform:translateY(-100%);opacity:0;pointer-events:none}
+@media (max-width:860px){
+  .hist .shade{background:linear-gradient(180deg,#0e0d0b 0%,rgba(14,13,11,0) 14%,rgba(10,9,7,0) 44%,rgba(10,9,7,.85) 64%,rgba(10,9,7,.97) 100%),radial-gradient(130% 80% at 50% 40%,transparent 55%,rgba(8,7,5,.8) 100%)}
+  .hist .chs{left:22px;right:22px;width:auto;top:auto;bottom:max(34px,env(safe-area-inset-bottom));transform:none;height:300px}
+  .hist .ch{align-content:end;gap:12px}
+  .hist .ch .n{font-family:var(--serif);font-size:20px;letter-spacing:0;color:#fff;font-weight:700;margin-right:-2px}
+.hist .ch .numx{top:auto;bottom:62%;transform:translateY(10%);font-size:110px}.hist .ch.on .num{transform:none}
+  .hist .ch h2{font-size:clamp(32px,9vw,42px)}
+  .hist .ch p{font-size:15.5px;line-height:1.65}
+  .hist .rail{display:none}
+  .hist .bar{display:block;position:absolute;left:22px;right:22px;top:max(22px,env(safe-area-inset-top));height:2px;background:rgba(255,255,255,.14);border-radius:2px;overflow:hidden}
+  .hist .bar i{display:block;height:100%;width:calc(var(--p,0)*100%);background:var(--bege)}
+}
+@media (prefers-reduced-motion:reduce){
+  .hist{height:auto}.hist .stage{position:relative;height:auto;min-height:100svh}
+  .hist .intro,.hist .grain{display:none}
+  .hist .ch h2,.hist .ch p .w{clip-path:none;opacity:1;transform:none;filter:none}
+  body.imersivo .nav{transform:none;opacity:1}
+}
+
+/* A casa: animações */
+.casa .pics .ph{position:relative;overflow:hidden;border-radius:18px;background:#1b1a19}
+.casa .pics .ph:first-child{grid-row:span 2;aspect-ratio:3/4}
+.casa .pics .ph:not(:first-child){aspect-ratio:1}
+.casa .pics .ph img{position:absolute;inset:-8% 0;width:100%;height:116%;object-fit:cover;border-radius:0;aspect-ratio:auto;transform:translateY(var(--py,0px)) scale(calc(var(--s0,1)*var(--sc,1)));transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.casa .pics .ph:hover img{--sc:1.06}
+.casa h2 .ln{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em}
+.casa h2 .ln>span{display:inline-block}
+@media (prefers-reduced-motion:no-preference){
+  .js .casa .eyebrow::before{width:0;transition:width .9s cubic-bezier(.2,.7,.2,1)}
+  .js .casa .eyebrow{opacity:0;transition:opacity .6s}
+  .js .casa h2 .ln>span{transform:translateY(105%);transition:transform 1s cubic-bezier(.2,.7,.2,1)}
+  .js .casa h2 .ln:nth-child(2)>span{transition-delay:.12s}
+  .js .casa .lead{opacity:0;transform:translateY(18px);transition:opacity .9s ease .3s,transform .9s cubic-bezier(.2,.7,.2,1) .3s}
+  .js .casa .facts div{border-top-color:transparent;position:relative;opacity:0;transform:translateY(12px);transition:opacity .7s ease,transform .7s ease;transition-delay:calc(.5s + var(--i)*.12s)}
+  .js .casa .facts div::before{content:"";position:absolute;left:0;top:-2px;height:2px;width:100%;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .9s cubic-bezier(.2,.7,.2,1);transition-delay:calc(.45s + var(--i)*.12s)}
+  /* fotos chegam de lados diferentes, levemente inclinadas, e se assentam no lugar conforme a rolagem */
+  .js .casa .pics .ph{--u:calc(1 - var(--t,0));opacity:var(--t,0);transform:translate(calc(var(--u)*var(--dx)),calc(var(--u)*var(--dy))) rotate(calc(var(--u)*var(--rz))) scale(calc(.88 + .12*var(--t,0)));box-shadow:0 calc(var(--t,0)*22px) calc(var(--t,0)*44px) -18px rgba(0,0,0,.45);will-change:transform,opacity}
+  .js .casa .pics .ph:nth-child(1){--dx:-70px;--dy:40px;--rz:-5deg}
+  .js .casa .pics .ph:nth-child(2){--dx:70px;--dy:-30px;--rz:6deg}
+  .js .casa .pics .ph:nth-child(3){--dx:60px;--dy:70px;--rz:-4deg}
+  @media (max-width:860px){.js .casa .pics .ph:nth-child(1){--dx:-30px}.js .casa .pics .ph:nth-child(2){--dx:30px}.js .casa .pics .ph:nth-child(3){--dx:24px}}
+  .js .casa.in .eyebrow{opacity:1}.js .casa.in .eyebrow::before{width:26px}
+  .js .casa.in h2 .ln>span{transform:none}
+  .js .casa.in .lead{opacity:1;transform:none}
+  .js .casa.in .facts div{opacity:1;transform:none}.js .casa.in .facts div::before{transform:scaleX(1)}
+}
 </style>
 </head>
 <body>
@@ -220,25 +352,29 @@ footer .brand{font-size:21px}
   </div>
 </nav>
 
-<header class="hero" id="inicio">
-  <img class="bg" src="fotos/fachada.jpg" alt="Fachada da Taberna Lusitana à noite, com o letreiro iluminado e o salão visto pelas vitrines" fetchpriority="high">
-  <div class="wrap">
-    <small>Restaurante de vinícola portuguesa · Curitiba</small>
-    <h1>Taberna <i>Lusitana</i></h1>
-    <p>Comida portuguesa para partilhar, preparada na hora e pensada para harmonizar com os nossos próprios vinhos.</p>
-    <div class="acts">
-      <a class="btn pri" href="/cardapio">Ver cardápio</a>
-      <a class="btn sec" href="https://wa.me/5541998163838?text=Ol%C3%A1!%20Quero%20reservar%20uma%20mesa." target="_blank" rel="noopener">Reservar mesa</a>
-    </div>
-  </div>
-</header>
 
 <main>
+  <!-- TEXTO PROVISÓRIO: trocar pela história real da Taberna -->
+  <span id="inicio"></span>
+  <section class="hist" id="historia" aria-label="Nossa história">
+    <div class="stage">
+      <canvas id="pourcv" aria-hidden="true"></canvas><div class="shade"></div>
+      <div class="intro" id="hintro"><small>Restaurante de vinícola portuguesa · Curitiba</small><h1>Taberna <em>Lusitana</em></h1><p>Role devagar e sirva-se da nossa história.</p><div class="iacts"><a class="btn pri" href="/cardapio">Ver cardápio</a><a class="btn line" href="https://wa.me/5541998163838?text=Ol%C3%A1!%20Quero%20reservar%20uma%20mesa." target="_blank" rel="noopener">Reservar mesa</a></div><span class="cue"></span></div>
+      <div class="chs">
+        <article class="ch"><small><b class="n">01</b>A origem</small><h2>Tudo começou <em>numa vinha</em></h2><p>No interior de Portugal, a nossa família cuida há gerações de uma pequena vinha. Ali aprendemos que o vinho certo transforma qualquer refeição num encontro.</p></article>
+        <article class="ch"><small><b class="n">02</b>A travessia</small><h2>Do Douro <em>a Curitiba</em></h2><p>Atravessámos o oceano com as receitas da avó na mala e uma ideia simples: trazer para o Brasil a mesa portuguesa como ela é, sem pressa e para partilhar.</p></article>
+        <article class="ch"><small><b class="n">03</b>A Taberna</small><h2>Uma casa <em>com o nosso vinho</em></h2><p>Abrimos a Taberna para servir os vinhos da nossa vinícola ao lado de bacalhau, cataplanas e petiscos feitos na hora, como se faz em casa.</p></article>
+        <article class="ch"><small><b class="n">04</b>Hoje</small><h2>A próxima taça <em>é sua</em></h2><p>Cada prato é pensado para harmonizar com uma das nossas rotas de vinho. Sente-se, peça uma taça e deixe que a história continue à sua mesa.</p><a class="btn pri cta" href="https://wa.me/5541998163838?text=Ol%C3%A1!%20Quero%20reservar%20uma%20mesa." target="_blank" rel="noopener">Reservar a minha mesa</a></article>
+      </div>
+      <nav class="rail" aria-hidden="true"><span>A origem</span><span>A travessia</span><span>A Taberna</span><span>Hoje</span></nav>
+      <div class="bar" aria-hidden="true"><i></i></div>
+    </div>
+  </section>
   <section class="band" id="casa">
     <div class="wrap casa">
-      <div class="txt rv">
+      <div class="txt">
         <span class="eyebrow">A casa</span>
-        <h2>Uma família portuguesa, <em>à mesa com você</em></h2>
+        <h2><span class="ln"><span>Uma família portuguesa,</span></span> <span class="ln"><span><em>à mesa com você</em></span></span></h2>
         <p class="lead">Somos uma empresa familiar portuguesa. Na Taberna, cada prato nasce para acompanhar os vinhos da nossa vinícola: receitas tradicionais, ingredientes portugueses e tudo preparado na hora, para partilhar sem pressa.</p>
         <div class="facts">
           <div><b>Vinhos próprios</b><span>da nossa vinícola</span></div>
@@ -246,13 +382,15 @@ footer .brand{font-size:21px}
           <div><b>Feito na hora</b><span>receitas portuguesas</span></div>
         </div>
       </div>
-      <div class="pics rv">
-        <img src="fotos/gomes-de-sa-gadus.jpg" alt="Bacalhau à Gomes de Sá com vinho tinto, à mesa da Taberna" loading="lazy">
-        <img src="fotos/sequencia-tapas.jpg" alt="Tábua de tapas com taça de vinho tinto" loading="lazy">
-        <img src="fotos/pastel-de-nata.jpg" alt="Pastel de nata" loading="lazy">
+      <div class="pics">
+        <div class="ph"><img src="fotos/fachada.jpg" alt="Fachada da Taberna Lusitana à noite, com o letreiro iluminado" loading="lazy"></div>
+        <div class="ph"><img src="fotos/sequencia-tapas.jpg" alt="Tábua de tapas com taça de vinho tinto" loading="lazy"></div>
+        <div class="ph"><img src="fotos/pastel-de-nata.jpg" alt="Pastel de nata" loading="lazy"></div>
       </div>
     </div>
   </section>
+
+
 
   <section class="band" id="pratos" style="padding-top:0">
     <div class="wrap">
@@ -284,14 +422,26 @@ footer .brand{font-size:21px}
 
   <section class="band" id="happy" style="padding-top:0">
     <div class="wrap">
-      <div class="hh rv">
+      <div class="hh rv paused" id="hh" aria-roledescription="carrossel" aria-label="Combos do happy hour">
         <div class="txt">
           <span class="eyebrow" style="color:#fff">Quarta a sábado · 17h às 19h</span>
           <h2>Happy hour na Taberna</h2>
-          <p>Combos especiais toda semana, como taça de vinho com bolinho de bacalhau, ou pastel de nata com ginjinha. Os combos podem mudar: pergunte quais são os desta semana.</p>
-          <a class="btn" href="https://wa.me/5541998163838?text=Ol%C3%A1!%20Quais%20s%C3%A3o%20os%20combos%20do%20happy%20hour%20desta%20semana%3F" target="_blank" rel="noopener">Ver combos da semana</a>
+          <div class="combo" aria-live="polite">
+            <small>Combo <b class="k">1</b> de <b class="tot">2</b></small>
+            <h3 class="nm">Combo Vínico</h3>
+            <p class="ds">Taça de vinho + bolinho de bacalhau com queijo maçaricado</p>
+            <div class="price"><span>R$</span><b class="pr">29,00</b></div>
+          </div>
+          <div class="acts">
+            <a class="btn go" href="https://wa.me/5541998163838?text=Ol%C3%A1!%20Quero%20o%20combo%20%22Combo%20V%C3%ADnico%22%20do%20happy%20hour." target="_blank" rel="noopener">Quero esse combo</a>
+            <div class="ctl"><button class="prev" type="button" aria-label="Combo anterior">&#8249;</button><span class="dots"></span><button class="next" type="button" aria-label="Próximo combo">&#8250;</button></div>
+          </div>
+          <p class="note">Os combos podem mudar: pergunte quais são os desta semana.</p>
         </div>
-        <img src="fotos/hh-doce.jpg" alt="Pastel de nata e cálice de ginjinha do happy hour" loading="lazy">
+        <div class="slides">
+          <img class="on" src="fotos/hh-combo-vinico.jpg" alt="Combo Vínico: taça de vinho e bolinho de bacalhau com queijo maçaricado, R$ 29,00">
+          <img src="fotos/hh-doce.jpg" alt="Happy Hour Doce: pastel de nata e cálice de ginjinha, R$ 29,00" loading="lazy">
+        </div>
       </div>
     </div>
   </section>
@@ -420,7 +570,39 @@ footer .brand{font-size:21px}
     {s:"Com reserva",t:"Fondue de Carnes, Queijos e Doces",d:"Uma experiência diferente, disponível com reserva feita no dia anterior.",p:"a partir de R$ 179,00"}
   ];
   document.getElementById('dishes').innerHTML=PRATOS.map(p=>`<a class="dish rv${p.big?' big':''}" href="/cardapio"><img src="${esc(p.foto)}" alt="" loading="lazy"><div><b>${esc(p.nome)}</b><span>${esc(p.preco)}</span></div></a>`).join('');
-  document.getElementById('rotas').innerHTML=ROTAS.map(r=>`<div class="rota rv"><svg viewBox="0 0 24 24" aria-hidden="true">${r.i}</svg><b>${esc(r.n)}</b><span>${esc(r.d)}</span></div>`).join('');
+  // Rotas de Sabores: a linha vai-se desenhando com a rolagem e acende cada paragem
+  (()=>{
+    const box=document.getElementById('rotas');
+    box.innerHTML=`<svg class="trail" aria-hidden="true"><path class="base"/><path class="ink"/><circle class="pen" r="4"/></svg>`+
+      ROTAS.map((r,k)=>`<div class="rota"><span class="pin"><svg viewBox="0 0 24 24" aria-hidden="true">${r.i}</svg></span><small>Rota ${k+1}</small><b>${esc(r.n)}</b><span>${esc(r.d)}</span></div>`).join('');
+    const svg=box.querySelector('svg'),base=svg.querySelector('.base'),ink=svg.querySelector('.ink'),pen=svg.querySelector('.pen');
+    const items=[...box.querySelectorAll('.rota')],reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let L=0,stops=[];
+    function build(){
+      const b=box.getBoundingClientRect();
+      const pts=items.map(el=>{const r=el.querySelector('.pin').getBoundingClientRect();return [r.left+r.width/2-b.left,r.top+r.height/2-b.top]});
+      const horiz=pts[1][0]-pts[0][0]>pts[1][1]-pts[0][1];
+      const st=horiz?[pts[0][0]-90,pts[0][1]-20]:[pts[0][0],pts[0][1]-70];
+      let d=`M${st[0]} ${st[1]}`,prev=st;const parts=[];
+      pts.forEach(p=>{const c=horiz?`C${prev[0]+(p[0]-prev[0])*.5} ${prev[1]} ${prev[0]+(p[0]-prev[0])*.5} ${p[1]} ${p[0]} ${p[1]}`:`C${prev[0]+30} ${prev[1]+(p[1]-prev[1])*.5} ${p[0]-30} ${prev[1]+(p[1]-prev[1])*.5} ${p[0]} ${p[1]}`;d+=c;parts.push(d);prev=p});
+      const end=horiz?[prev[0]+90,prev[1]-10]:[prev[0],prev[1]+60];d+=horiz?`C${prev[0]+45} ${prev[1]} ${prev[0]+60} ${end[1]} ${end[0]} ${end[1]}`:`L${end[0]} ${end[1]}`;
+      base.setAttribute('d',d);ink.setAttribute('d',d);L=ink.getTotalLength();
+      const tmp=document.createElementNS('http://www.w3.org/2000/svg','path');svg.appendChild(tmp);
+      stops=parts.map(pd=>{tmp.setAttribute('d',pd);return tmp.getTotalLength()});tmp.remove();
+      ink.style.strokeDasharray=L;update();
+    }
+    function update(){
+      const r=box.getBoundingClientRect(),vh=innerHeight;
+      const sr=(box.closest('section')||box).getBoundingClientRect(),d=sr.top+sr.height/2-r.top;
+      // completa um pouco antes de a seção ficar centralizada (e só quando a última rota já está visível)
+      const a0=vh*.92,a1=Math.min(vh*.52-d,vh*.92-r.height);const p=reduce?1:Math.pow(Math.min(1,Math.max(0,(a0-r.top)/Math.max(1,a0-a1))),1.6); // começa devagar e completa ao chegar no centro
+      const len=L*p;ink.style.strokeDashoffset=L-len;
+      const pt=ink.getPointAtLength(Math.max(.1,len));pen.setAttribute('cx',pt.x);pen.setAttribute('cy',pt.y);pen.style.opacity=p>0&&p<1?1:0;
+      items.forEach((el,k)=>el.classList.toggle('on',len>=stops[k]-2));
+    }
+    addEventListener('scroll',()=>requestAnimationFrame(update),{passive:true});
+    addEventListener('resize',build);(document.fonts?document.fonts.ready:Promise.resolve()).then(build);build();
+  })();
   document.getElementById('exps').innerHTML=EXPS.map(e=>`<article class="exp rv"><small>${esc(e.s)}</small><h3>${esc(e.t)}</h3><p>${esc(e.d)}</p><span class="price">${esc(e.p)}</span></article>`).join('');
 
   // avaliações do Google
@@ -465,6 +647,107 @@ footer .brand{font-size:21px}
     els.forEach(el=>io.observe(el));
   }
 }
+</script>
+<script>
+(()=>{
+  const sec=document.getElementById('historia');if(!sec)return;
+  const chs=[...sec.querySelectorAll('.ch')];
+  // separa as palavras de cada parágrafo para irem aparecendo com a rolagem
+  const cv=document.getElementById('pourcv'),ctx=cv.getContext('2d');
+  const N=117,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+  let dir='',imgs=[],cur=-1,tgt=0,shown=0,raf=0,lastF=-1;
+  function setDir(){const d=matchMedia('(max-width:860px)').matches?'v':'h';if(d===dir)return;const first=!dir;dir=d;lastF='';if(!first)return;imgs=[];
+    const order=[1,N];for(let i=2;i<N;i++)order.push(i);
+    order.forEach(i=>{const im=new Image();im.decoding='async';im.src=`vinho/v/${String(i).padStart(3,'0')}.jpg`;im.onload=()=>paint(cl((shown-.08)/.82)*(N-1),true);imgs[i-1]=im});}
+  function size(){const r=cv.getBoundingClientRect(),dp=Math.min(2,devicePixelRatio||1);cv.width=Math.round(r.width*dp);cv.height=Math.round(r.height*dp);lastF='';}
+  const ok=im=>im&&im.complete&&im.naturalWidth;
+  function near(f){for(let d=0;d<N;d++){if(ok(imgs[f-d]))return f-d;if(ok(imgs[f+d]))return f+d}return -1}
+  let geo=null;
+  function paint(fr,force){
+    const f=Math.floor(fr),t=fr-f,k=near(f);if(k<0)return;
+    const key=k+t.toFixed(2);if(key===lastF&&!force)return;lastF=key;
+    const im=imgs[k],W=cv.width,H=cv.height,iw=im.naturalWidth,ih=im.naturalHeight;let s,x,y;
+    ctx.globalCompositeOperation='source-over';ctx.globalAlpha=1;
+    if(dir==='h'){ // computador: vídeo vertical em pé à direita, com as bordas a desfazer-se no fundo
+      ctx.clearRect(0,0,W,H);s=H/ih*1.04;x=W*.66-iw*s/2;y=(H-ih*s)*.35;
+    }else{s=Math.max(W/iw,H/ih);x=(W-iw*s)/2;y=Math.min(0,(H-ih*s)*.15);}
+    ctx.drawImage(im,x,y,iw*s,ih*s);
+    const nx=imgs[k+1];if(t>.02&&k===f&&ok(nx)){ctx.globalAlpha=t;ctx.drawImage(nx,x,y,iw*s,ih*s);ctx.globalAlpha=1}
+    if(dir==='h'){const w=iw*s,g=ctx.createLinearGradient(x,0,x+w,0);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(.22,'#000');g.addColorStop(.78,'#000');g.addColorStop(1,'rgba(0,0,0,0)');
+      ctx.globalCompositeOperation='destination-in';ctx.fillStyle=g;ctx.fillRect(0,0,W,H);ctx.globalCompositeOperation='source-over';}
+  }
+  const intro=document.getElementById('hintro'),rail=[...sec.querySelectorAll('.rail span')],cta=sec.querySelector('.cta');
+  function draw(p){
+    // 0–.1 abertura · .08–.9 vinho servindo · .12–.92 capítulos · fim: botão de reserva
+    intro.style.opacity=reduce?0:1-cl((p-.03)/.07);intro.style.visibility=p>.1?'hidden':'visible';intro.style.pointerEvents=p>.05?'none':'auto';
+    paint(cl((p-.08)/.82)*(N-1));
+    const n=chs.length,q=cl((p-.1)/.8)*n,i=p<.1?-1:Math.min(n-1,Math.floor(q)),lp=cl(q-Math.max(0,i));
+    sec.style.setProperty('--p',cl((p-.1)/.8));sec.querySelector('.rail').style.opacity=sec.querySelector('.bar').style.opacity=p<.1?0:1;
+    if(i!==cur){cur=i;chs.forEach((c,k)=>c.classList.toggle('on',k===i));rail.forEach((d,k)=>d.classList.toggle('on',k===i))}
+    cta.classList.toggle('on',p>.84);
+  }
+  const prog=()=>{const r=sec.getBoundingClientRect();return cl(-r.top/(r.height-innerHeight))};
+  const imm=()=>{const r=sec.getBoundingClientRect();document.body.classList.toggle('imersivo',r.top<=-innerHeight*.35&&r.bottom>=innerHeight-1)};
+  addEventListener('scroll',imm,{passive:true});
+  const loop=()=>{shown+=(tgt-shown)*.18;draw(shown);raf=Math.abs(tgt-shown)>.0004?requestAnimationFrame(loop):0};
+  const on=()=>{tgt=reduce?.95:prog();if(!raf)raf=requestAnimationFrame(loop)};
+  let started=false;
+  const start=()=>{if(started)return;started=true;setDir();size();draw(shown=tgt=reduce?.95:prog());
+    addEventListener('scroll',on,{passive:true});addEventListener('resize',()=>{setDir();size();paint(cl((shown-.08)/.82)*(N-1),true);on()});};
+  new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){start();o.disconnect()}},{rootMargin:'150% 0px'}).observe(sec);
+})();
+</script>
+<script>
+(()=>{ // A casa: texto entra coreografado; fotos vão se revelando conforme a rolagem
+  const c=document.querySelector('.casa');if(!c)return;
+  c.querySelectorAll('.facts div').forEach((d,i)=>d.style.setProperty('--i',i));
+  const ph=[...c.querySelectorAll('.pics .ph')],im=ph.map(d=>d.querySelector('img'));
+  new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){c.classList.add('in');o.disconnect()}},{threshold:.25}).observe(c);
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){ph.forEach(d=>d.style.setProperty('--t',1));return}
+  const sp=[-28,22,-16],cur=ph.map(()=>0),cl=v=>Math.min(1,Math.max(0,v)),ease=t=>1-Math.pow(1-t,3);let raf=0;
+  const tick=()=>{raf=0;const vh=innerHeight,r=c.getBoundingClientRect(),k=(r.top+r.height/2-vh/2)/vh;let moving=false;
+    ph.forEach((d,i)=>{const q=d.getBoundingClientRect();
+      // começa quando a foto entra pela base e completa ~45% da tela depois; cada foto um pouco depois da anterior
+      const tg=cl((vh*(1.02-i*.07)-q.top)/(vh*.5));cur[i]+=(tg-cur[i])*.2;if(Math.abs(tg-cur[i])>.002)moving=true;else cur[i]=tg;
+      const t=ease(cur[i]);d.style.setProperty('--t',t.toFixed(4));
+      im[i].style.setProperty('--s0',(1.12-.12*t).toFixed(4));
+      if(Math.abs(k)<1.3)im[i].style.setProperty('--py',(k*sp[i%3]).toFixed(1)+'px')});
+    if(moving)raf=requestAnimationFrame(tick)};
+  const go=()=>{if(!raf)raf=requestAnimationFrame(tick)};
+  addEventListener('scroll',go,{passive:true});addEventListener('resize',go);go();
+})();
+</script>
+<script>
+(()=>{ // Happy hour: carrossel de combos (para acrescentar um combo: uma linha aqui + uma <img> em .slides)
+  const C=[
+    {nm:'Combo Vínico',ds:'Taça de vinho + bolinho de bacalhau com queijo maçaricado',pr:'29,00'},
+    {nm:'Happy Hour Doce',ds:'Pastel de nata + ginjinha',pr:'29,00'}
+  ];
+  const hh=document.getElementById('hh');if(!hh)return;
+  const im=[...hh.querySelectorAll('.slides img')],box=hh.querySelector('.combo'),dots=hh.querySelector('.dots'),go=hh.querySelector('.go');
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,DUR=6000;
+  hh.querySelector('.tot').textContent=C.length;dots.innerHTML=C.map(()=>'<i></i>').join('');const di=[...dots.children];
+  hh.style.setProperty('--dur',DUR+'ms');
+  let i=0,tm=0,left=DUR,t0=0,visible=false,hover=false;
+  const msg=n=>'https://wa.me/5541998163838?text='+encodeURIComponent('Olá! Quero o combo "'+n+'" do happy hour.');
+  function show(n,dir){
+    n=(n+C.length)%C.length;if(n===i&&di[i].classList.contains('on'))return;
+    im.forEach((m,k)=>{m.style.setProperty('--dx',(dir<0?-4:4)+'%');m.classList.toggle('on',k===n)});
+    box.classList.add('out');
+    setTimeout(()=>{const c=C[n];box.querySelector('.k').textContent=n+1;box.querySelector('.nm').textContent=c.nm;box.querySelector('.ds').textContent=c.ds;box.querySelector('.pr').textContent=c.pr;go.href=msg(c.nm);box.classList.remove('out')},reduce?0:300);
+    di.forEach(d=>d.classList.remove('on'));void dots.offsetWidth;di[n].classList.add('on');i=n;left=DUR;schedule()}
+  function schedule(){clearTimeout(tm);if(reduce||hover||!visible){hh.classList.add('paused');return}hh.classList.remove('paused');t0=Date.now();tm=setTimeout(()=>show(i+1,1),left)}
+  function pause(){if(!hh.classList.contains('paused')){left=Math.max(0,left-(Date.now()-t0))}clearTimeout(tm);hh.classList.add('paused')}
+  hh.querySelector('.next').onclick=()=>show(i+1,1);hh.querySelector('.prev').onclick=()=>show(i-1,-1);
+  di.forEach((d,k)=>{d.style.cursor='pointer';d.onclick=()=>show(k,k<i?-1:1)});
+  hh.addEventListener('mouseenter',()=>{hover=true;pause()});hh.addEventListener('mouseleave',()=>{hover=false;schedule()});
+  let sx=null;const sl=hh.querySelector('.slides');
+  sl.addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});
+  sl.addEventListener('touchend',e=>{if(sx==null)return;const d=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(d)>40)show(i+(d<0?1:-1),d<0?1:-1)});
+  new IntersectionObserver(e=>{visible=e[0].isIntersecting;visible?schedule():pause()},{threshold:.4}).observe(hh);
+  di[0].classList.add('on');
+})();
 </script>
 </body>
 </html>

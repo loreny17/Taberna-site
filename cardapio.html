@@ -8,7 +8,7 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Cardápio · Taberna Lusitana Curitiba">
 <meta property="og:description" content="Restaurante de vinícola portuguesa: bacalhau, cataplana, tapas para partilhar e harmonizações de vinho.">
-<meta property="og:image" content="https://tabernalusitana.com.br/cardapiocompartilhar.jpg">
+<meta property="og:image" content="https://tabernalusitana.com.br/compartilhar.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:url" content="https://tabernalusitana.com.br/cardapio">
 <meta name="twitter:card" content="summary_large_image">
@@ -285,6 +285,34 @@ section.cat{padding-top:44px}
 .iggrid a{display:block;aspect-ratio:1;border-radius:12px;overflow:hidden;background:#1b1a19}
 .iggrid img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
 .iggrid a:hover img{transform:scale(1.06)}
+
+/* ===== Computador: layout largo ===== */
+@media (min-width:1000px){
+  .wrap{max-width:1180px;padding-inline:40px}
+  .hero .wrap{padding-bottom:96px}
+  .hero p{font-size:17px}
+  .tabs .wrap{gap:30px}
+  .feat{padding-top:56px}
+  .feat h2{font-size:28px}
+  .rail{gap:18px}
+  .card{flex:0 0 250px}
+  section.cat{display:grid;grid-template-columns:280px minmax(0,1fr);column-gap:72px;padding-top:80px;scroll-margin-top:60px}
+  section.cat>*{grid-column:2}
+  section.cat>header{grid-column:1;grid-row:1 / span 30;align-self:start;position:sticky;top:96px;padding-top:6px}
+  .cat h2{font-size:36px}
+  .cat .note{font-size:15.5px}
+  .cat .list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:44px;align-items:start}
+  .cat .list .item:last-child{border-bottom:1px solid var(--line)}
+  .drinkbox .list{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .grp:first-of-type{margin-top:0}
+  .tbl{max-width:640px}
+  .cat .row>:first-child{flex:0 1 auto;min-width:0}
+  .cat .row .dots{min-width:10px}
+  .dishvid{width:240px}
+  .about{margin-top:96px}
+  .about .wrap{padding-block:64px}
+  .about h2{font-size:34px}
+}
 </style>
 </head>
 <body>
