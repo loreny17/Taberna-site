@@ -261,7 +261,8 @@ footer .brand{font-size:21px}
 .hist .intro .cue{justify-self:center;width:1px;height:56px;margin-top:10px;background:linear-gradient(var(--bege),transparent);animation:cue 2s ease-in-out infinite;transform-origin:top}
 @keyframes cue{0%{transform:scaleY(0);opacity:1}60%{transform:scaleY(1);opacity:1}100%{transform:scaleY(1);opacity:0}}
 /* capítulos */
-.hist .chs{position:absolute;left:max(24px,calc((100vw - 1120px)/2 + 20px));top:50%;transform:translateY(-50%);width:min(460px,40vw);height:440px}
+.hist .chs{position:absolute;left:max(24px,calc((100vw - 1120px)/2 + 20px));top:50%;transform:translateY(-50%);width:min(460px,40vw);height:440px;pointer-events:none}
+.hist .intro{z-index:3} /* botões da abertura sempre clicáveis */
 .hist .ch{position:absolute;inset:0;display:grid;align-content:center;gap:18px;pointer-events:none}
 .hist .ch .n{font-family:var(--serif);font-size:20px;letter-spacing:0;color:#fff;font-weight:700;margin-right:-2px}
 .hist .ch .numx{position:absolute;left:-6px;top:50%;transform:translateY(-118%);font-family:var(--serif);font-weight:700;font-size:clamp(120px,14vw,190px);line-height:1;color:transparent;-webkit-text-stroke:1px rgba(212,189,148,.22);opacity:0;transition:opacity 1s ease,transform 1.2s cubic-bezier(.2,.7,.2,1);z-index:-1}
