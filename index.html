@@ -154,7 +154,7 @@ a{color:inherit}
 .exp h3{font-family:var(--display);font-size:20px;font-weight:800}
 .exp p{color:var(--muted);font-size:15px}
 .exp .price{font-family:var(--display);font-weight:800;font-size:17px;margin-top:auto}
-@media (min-width:860px){.exps{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:860px){.exps{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 /* happy hour: carrossel de combos */
 .hh{position:relative;overflow:hidden;border-radius:24px;background:var(--terra);color:#fff;display:grid}
@@ -554,7 +554,7 @@ body.imersivo .nav{transform:translateY(-100%);opacity:0;pointer-events:none}
   /* ==================================== */
   const PRATOS=[
     {nome:"Bacalhau à Gomes de Sá",foto:"fotos/gomes-de-sa-gadus.jpg",preco:"a partir de R$ 99,00",big:true},
-    {nome:"Sequência de Bacalhau",foto:"fotos/sequencia-bacalhau.jpg",preco:"R$ 169,00 · até 2 pessoas"},
+    {nome:"Experiência Lusitana",foto:"fotos/sequencia-bacalhau.jpg",preco:"R$ 139,90 por pessoa · com reserva antecipada"},
     {nome:"Bacalhau no Prato Fundido",foto:"fotos/bacalhau-prato-fundido.jpg",preco:"a partir de R$ 169,00"},
     {nome:"Figos Quentes & Presunto Ibérico",foto:"fotos/figos.jpg",preco:"R$ 89,00"},
     {nome:"Baba de Camelo",foto:"fotos/baba-de-camelo.jpg",preco:"R$ 25,00"}
@@ -566,7 +566,8 @@ body.imersivo .nav{transform:translateY(-100%);opacity:0;pointer-events:none}
     {n:"Queijos e fumados",d:"com reservas e fortificados",i:'<path d="M3 17 21 8v9zM21 8 13 4 3 17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="15" cy="13" r="1.3" fill="currentColor"/><circle cx="10" cy="15" r="1" fill="currentColor"/>'}
   ];
   const EXPS=[
-    {s:"Menu degustação",t:"Sequência de Bacalhau · Experiência Lusitana",d:"Punheta de bacalhau, Bacalhau à Braz e Bacalhau com Natas, servidos um após o outro.",p:"R$ 169,00 · serve até 2 pessoas"},
+    {s:"Menu degustação · só com reserva antecipada",t:"Experiência Lusitana",d:"Bacalhau à Braz, Bacalhau à Gomes de Sá e Bacalhau com Natas, servidos um após o outro. Às quintas à noite e aos sábados no almoço. Somente com reserva antecipada, para garantir a oferta.",p:"R$ 139,90 por pessoa"},
+    {s:"Para partilhar",t:"Sequência de Bacalhau em tapas",d:"Punheta de bacalhau, Bacalhau à Braz e Bacalhau com Natas em porções pequenas, servidos um após o outro.",p:"R$ 169,00 · serve até 2 pessoas"},
     {s:"Harmonização",t:"Harmonização & Prova WOW",d:"Cocktail vínico, Branco Premium, Tinto Reserva e Porto Premium ao longo da refeição.",p:"R$ 139,00 por pessoa"},
     {s:"Com reserva",t:"Fondue de Carnes, Queijos e Doces",d:"Uma experiência diferente, disponível com reserva feita no dia anterior.",p:"a partir de R$ 179,00"}
   ];
