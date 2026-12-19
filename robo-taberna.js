@@ -12,7 +12,9 @@
   var CHAVE = 'tl-robo-v1';
 
   var css = '' +
-    '.tl-fab{position:fixed;right:20px;bottom:20px;z-index:2147483000;border:0;border-radius:999px;background:#B25538;color:#fff;font:600 15px/1 Montserrat,"Segoe UI",Arial,sans-serif;padding:0 22px;min-height:52px;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.25)}' +
+    '.tl-fab{display:inline-flex;align-items:center;gap:8px;position:fixed;right:20px;bottom:20px;z-index:2147483000;border:0;border-radius:999px;background:#B25538;color:#fff;font:600 15px/1 Montserrat,"Segoe UI",Arial,sans-serif;padding:0 22px;min-height:52px;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.25)}' +
+    '.tl-fab svg{width:22px;height:22px;flex:none}' +
+    '@media(max-width:700px){.tl-fab{right:14px;bottom:14px;width:56px;height:56px;min-height:0;padding:0;justify-content:center;border-radius:50%}.tl-fab-txt{display:none}.tl-fab svg{width:26px;height:26px}}' +
     '.tl-chat{--tl-bg:#F7F2EA;--tl-paper:#FFFDF9;--tl-ink:#2b2927;--tl-muted:#6e655c;--tl-line:#e4d8c4;position:fixed;right:20px;bottom:20px;z-index:2147483001;width:min(400px,calc(100vw - 24px));height:min(640px,calc(100dvh - 40px));background:var(--tl-paper);color:var(--tl-ink);border-radius:14px;box-shadow:0 18px 50px rgba(0,0,0,.35);display:none;flex-direction:column;overflow:hidden;border:1px solid var(--tl-line);font:15px/1.45 Montserrat,"Segoe UI",Arial,sans-serif;text-align:left}' +
     '@media(prefers-color-scheme:dark){.tl-chat{--tl-bg:#1f1d1b;--tl-paper:#282523;--tl-ink:#F2EADC;--tl-muted:#c2b49c;--tl-line:#3d3833}}' +
     '.tl-chat *{box-sizing:border-box}.tl-chat.on{display:flex}' +
@@ -41,7 +43,8 @@
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
 
   var fab = document.createElement('button');
-  fab.type = 'button'; fab.className = 'tl-fab'; fab.textContent = 'Reservar mesa · fale com a gente';
+  fab.type = 'button'; fab.className = 'tl-fab'; fab.setAttribute('aria-label', 'Reservar mesa · fale com a gente');
+  fab.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 3h16a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H9l-5 4v-4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm3 6.5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zm5 0a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zm5 0a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3z"/></svg><span class="tl-fab-txt">Reservar mesa · fale com a gente</span>';
   var chat = document.createElement('div');
   chat.className = 'tl-chat'; chat.setAttribute('role', 'dialog'); chat.setAttribute('aria-label', 'Atendimento da Taberna Lusitana');
   chat.innerHTML = '<header><div class="tl-av">T</div><div><b>Taberna Lusitana</b><span>Responde na hora</span></div>' +
