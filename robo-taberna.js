@@ -60,10 +60,12 @@
   var guardar = function () { try { sessionStorage.setItem(CHAVE, JSON.stringify(S)); } catch (e) {} };
 
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
-  var linkify = function (t) { return esc(t).replace(/(https?:\/\/)?tabernalusitana\.com\.br\/cardapio/g, '<a href="https://tabernalusitana.com.br/cardapio" target="_blank" rel="noopener">tabernalusitana.com.br/cardapio</a>'); };
+  var linkify = function (t) { return esc(t).replace(/(https?:\/\/)?tabernalusitana\.com\.br\/cardapio/g, '<a href="https://tabernalusitana.com.br/cardapio" target="_blank" rel="noopener">tabernalusitana.com.br/cardapio</a>').replace(/\(?41\)?\s?9?9816-?3838/g, '<a href="https://wa.me/' + WA + '" target="_blank" rel="noopener">$&</a>'); };
   var partes = function (t) { return t.replace(/\*\*/g, '').split(/\n\s*\n/).map(function (s) { return s.trim(); }).filter(Boolean); };
   function balao(t, cls) { var b = document.createElement('div'); b.className = 'tl-b ' + cls; b.innerHTML = linkify(t); msgsEl.appendChild(b); msgsEl.scrollTop = msgsEl.scrollHeight; return b; }
-  function botaoWa(url) { var a = document.createElement('a'); a.className = 'tl-wa'; a.href = url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Enviar reserva pro WhatsApp da Taberna'; msgsEl.appendChild(a); msgsEl.scrollTop = msgsEl.scrollHeight; }
+  function botaoWa(url, rotulo) { var a = document.createElement('a'); a.className = 'tl-wa'; a.href = url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = rotulo || 'Enviar reserva pro WhatsApp da Taberna'; msgsEl.appendChild(a); msgsEl.scrollTop = msgsEl.scrollHeight; }
+  // Se o robô cita o WhatsApp da casa, mostra também um botão que abre a conversa direto
+  function botaoDe(m) { if (m.wa) botaoWa(m.wa); else if (/99816-?3838/.test(m.content || '')) botaoWa('https://wa.me/' + WA, 'Chamar no WhatsApp'); }
   function chips() {
     var op = S.msgs.length ? [] : ['Quero reservar uma mesa', 'Qual o horário?', 'Tem opção vegetariana?', 'O que é a cataplana?'];
     chipsEl.innerHTML = op.map(function (o) { return '<button type="button">' + esc(o) + '</button>'; }).join('');
@@ -71,7 +73,7 @@
   function desenhar() {
     msgsEl.textContent = '';
     partes(SAUDA).forEach(function (p) { balao(p, 'bot'); });
-    S.msgs.forEach(function (m) { if (m.role === 'user') balao(m.content, 'eu'); else { partes(m.content).forEach(function (p) { balao(p, 'bot'); }); if (m.wa) botaoWa(m.wa); } });
+    S.msgs.forEach(function (m) { if (m.role === 'user') balao(m.content, 'eu'); else { partes(m.content).forEach(function (p) { balao(p, 'bot'); }); botaoDe(m); } });
     chips();
   }
   function semana(iso) { var a = iso.split('-').map(Number); return new Date(Date.UTC(a[0], a[1] - 1, a[2])).getUTCDay(); }
@@ -105,7 +107,7 @@
       if (r.reserva) m.wa = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(textoCasa(r.reserva));
       S.msgs.push(m); guardar();
       var ps = partes(r.texto), k = 0;
-      (function prox() { if (k < ps.length) { balao(ps[k++], 'bot'); setTimeout(prox, 350); } else if (m.wa) botaoWa(m.wa); })();
+      (function prox() { if (k < ps.length) { balao(ps[k++], 'bot'); setTimeout(prox, 350); } else botaoDe(m); })();
     }).catch(function (e) {
       dots.remove(); S.msgs.pop(); guardar();
       var c = e && e.erro;
