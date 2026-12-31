@@ -84,6 +84,7 @@ video{width:100%;max-width:420px;border-radius:12px;display:block;margin-top:10p
     <p class="rules"><b>Para guardar:</b> no iPhone, toque em Compartilhar e depois em Adicionar à Tela de Início. No Android, toque nos três pontinhos e em Adicionar à tela inicial. Se preferir, tire um print do QR.</p>
     <div class="btns"><button class="alt" id="bEditar" type="button">Editar meus dados</button></div>
   </div>
+  <div id="avisoEquipe" class="msg" hidden>É da equipe da Taberna? <button type="button" class="link" id="bSouEquipe">Abrir este cartão na tela da equipe para carimbar</button></div>
 
   <form id="fCad" class="card" hidden novalidate>
     <div class="nm" id="fTit">Faça seu cartão</div>
@@ -214,9 +215,9 @@ video{width:100%;max-width:420px;border-radius:12px;display:block;margin-top:10p
   var dm = function (d, m) { return d && m ? d + '/' + m : ''; };
   var fmt = function (s) { return s ? String(s).split('-').reverse().join('/') : 'nunca'; };
 
-  var hashCod = codigoDe(location.hash);
+  var hashCod = ((location.hash.match(/c-([A-Z0-9]{6})\b/i) || [])[1] || '').toUpperCase();
   var pinSalvo = ls.get(K_PIN);
-  if (location.hash === '#equipe' || (hashCod && pinSalvo)) equipe(); else cliente();
+  if (/^#equipe/.test(location.hash) || (hashCod && pinSalvo)) equipe(); else cliente();
 
   // ---------------- CLIENTE ----------------
   function cliente() {
@@ -224,6 +225,10 @@ video{width:100%;max-width:420px;border-radius:12px;display:block;margin-top:10p
     preencherDatas(['nascD', 'anivD', 'rD'], ['nascM', 'anivM', 'rM']);
     var meu = ls.get(K_CLI);
     if (!meu && hashCod) meu = { codigo: hashCod };
+    if (hashCod) {
+      $('avisoEquipe').hidden = false;
+      $('bSouEquipe').onclick = function () { location.hash = '#equipe-c-' + hashCod; };
+    }
     var so = function (id) { ['meuCartao', 'fCad', 'fRec'].forEach(function (x) { $(x).hidden = x !== id; }); window.scrollTo(0, 0); };
 
     function mostrar() {
