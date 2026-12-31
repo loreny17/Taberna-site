@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cartão fidelidade · Taberna Lusitana</title>
+<meta name="description" content="Cartão fidelidade da Taberna Lusitana: junte carimbos a cada visita e ganhe um pastel de nata.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1d4f91">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Cartão Taberna">
+<link rel="apple-touch-icon" href="/icone-180.png">
+<link rel="icon" href="/icone.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,600&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#ffffff;--ink:#14213a;--soft:#5b6782;--line:#dfe4ee;--panel:#f3f6fb;--az:#1d4f91;--az2:#123766;--gold:#c9a227;--ok:#1f7a4d;--bad:#b3362d}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Open Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Playfair Display",Georgia,serif;line-height:1.08;margin:0}
+h1{font-size:clamp(30px,6vw,44px)}h2{font-size:24px;margin-bottom:10px}
+header{background:var(--az);color:#fff;padding:26px 18px 36px;background-image:linear-gradient(45deg,rgba(255,255,255,.06) 25%,transparent 25%,transparent 75%,rgba(255,255,255,.06) 75%),linear-gradient(45deg,rgba(255,255,255,.06) 25%,transparent 25%,transparent 75%,rgba(255,255,255,.06) 75%);background-size:36px 36px;background-position:0 0,18px 18px}
+header p{margin:6px 0 0;color:#dbe6f7}
+header em{font-family:"Playfair Display",serif;font-style:italic;color:var(--gold)}
+main{max-width:620px;margin:0 auto;padding:0 16px 48px}
+section{margin-top:22px}
+.card{background:var(--az2);color:#fff;border-radius:18px;padding:20px;margin-top:-20px;box-shadow:0 10px 30px rgba(10,30,70,.25);border:2px solid var(--gold)}
+.card .nm{font-family:"Playfair Display",serif;font-size:28px}
+.card a{color:var(--gold)}
+.qr{background:#fff;border-radius:12px;padding:12px;width:min(250px,100%);margin:14px auto}
+.qr svg{display:block;width:100%;height:auto}
+.code{text-align:center;font-size:20px;letter-spacing:.18em;font-weight:700;color:var(--gold)}
+.rules{color:#dbe6f7;font-size:15px}
+.rules b{color:#fff}
+label{display:block;font-weight:600;margin:14px 0 4px}
+input,select{font:inherit;font-size:16px;width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.chk{display:flex;gap:10px;align-items:flex-start;font-weight:400;margin-top:16px}
+.chk input{width:22px;height:22px;flex:none;margin-top:2px}
+button{font:inherit;font-weight:700;min-height:46px;padding:10px 16px;border-radius:12px;border:0;background:var(--az);color:#fff;cursor:pointer}
+button.alt{background:var(--panel);color:var(--ink);border:1px solid var(--line)}
+.card button.alt{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.5)}
+button.gold{background:var(--gold);color:#1b1404}
+button.bad{background:transparent;color:var(--bad);border:1px solid var(--bad)}
+button.link{background:none;border:0;color:inherit;text-decoration:underline;font-weight:600;padding:8px 0;min-height:44px}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.note{color:var(--soft);font-size:14px}
+.msg{padding:10px 12px;border-radius:10px;background:var(--panel);margin-top:12px;color:var(--ink)}
+.msg.ok{border-left:4px solid var(--ok)}.msg.err{border-left:4px solid var(--bad)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px}
+.stamps{display:flex;gap:12px;margin:12px 0;flex-wrap:wrap;justify-content:center}
+.st{width:58px;height:58px;border-radius:50%;border:3px dashed rgba(127,140,170,.8);display:grid;place-items:center;font-weight:700;color:rgba(127,140,170,1)}
+.st.on{border:3px solid var(--gold);background:var(--gold);color:#1b1404}
+.big{font-size:20px;font-weight:700}
+.prize{background:var(--gold);color:#1b1404;border-radius:12px;padding:12px;font-weight:700;margin-top:10px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px 16px;margin-top:12px;font-size:15px}
+.facts span{color:var(--soft);display:block;font-size:13px}
+ul.list{list-style:none;padding:0;margin:0}
+ul.list li{padding:10px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+ul.list button{min-height:40px;padding:6px 12px}
+video{width:100%;max-width:420px;border-radius:12px;display:block;margin-top:10px;background:#000}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header>
+  <h1>Taberna Lusitana</h1>
+  <p id="sub">Cartão fidelidade · <em>o pastel de nata é por nossa conta</em></p>
+</header>
+<main>
+
+<!-- CLIENTE -->
+<div id="cliente" hidden>
+  <div id="meuCartao" class="card" hidden>
+    <div class="nm" id="cNome"></div>
+    <div class="stamps" id="cStamps"></div>
+    <div class="rules" id="cCont" style="text-align:center"></div>
+    <div class="prize" id="cPrize" hidden></div>
+    <div class="qr" id="cQr"></div>
+    <div class="code" id="cCod"></div>
+    <p class="rules">Mostre este QR na hora da conta e a equipe carimba sua visita. <b>No 2º carimbo, o pastel de nata é por nossa conta.</b> Trouxe amigos? Você ganha até 2 carimbos extras na mesma visita.</p>
+    <p class="rules"><b>Para guardar:</b> no iPhone, toque em Compartilhar e depois em Adicionar à Tela de Início. No Android, toque nos três pontinhos e em Adicionar à tela inicial. Se preferir, tire um print do QR.</p>
+    <div class="btns"><button class="alt" id="bEditar" type="button">Editar meus dados</button></div>
+  </div>
+
+  <form id="fCad" class="card" hidden novalidate>
+    <div class="nm" id="fTit">Faça seu cartão</div>
+    <p class="rules">Leva menos de um minuto e fica no seu celular. A cada visita, um carimbo. No 2º carimbo, um pastel de nata de presente.</p>
+    <label for="nome">Seu nome</label>
+    <input id="nome" name="nome" autocomplete="name" maxlength="40">
+    <label for="tel">WhatsApp com DDD</label>
+    <input id="tel" name="tel" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="(41) 99999-9999">
+    <label>Seu aniversário</label>
+    <div class="row"><select id="nascD" aria-label="Dia do aniversário"></select><select id="nascM" aria-label="Mês do aniversário"></select></div>
+    <label>Aniversário de casamento ou namoro (opcional)</label>
+    <div class="row"><select id="anivD" aria-label="Dia do aniversário de casamento ou namoro"></select><select id="anivM" aria-label="Mês do aniversário de casamento ou namoro"></select></div>
+    <label class="chk"><input type="checkbox" id="promo"> <span>Quero receber convites e promoções da Taberna pelo WhatsApp.</span></label>
+    <p class="rules" style="font-size:13px">Guardamos só o nome, o WhatsApp e as datas, para o cartão e para os convites que você aceitar. O WhatsApp e o aniversário também servem para recuperar o cartão se você trocar de celular. Para apagar seus dados, é só pedir à equipe.</p>
+    <div class="btns"><button class="gold" type="submit" id="bCriar">Criar meu cartão</button></div>
+    <button type="button" class="link" id="bJaTenho">Já tenho cartão e troquei de celular</button>
+    <div id="cErr" class="msg err" hidden></div>
+  </form>
+
+  <form id="fRec" class="card" hidden novalidate>
+    <div class="nm">Recuperar meu cartão</div>
+    <p class="rules">Use o WhatsApp e o aniversário que você colocou no cadastro.</p>
+    <label for="rTel">WhatsApp com DDD</label>
+    <input id="rTel" type="tel" inputmode="tel" autocomplete="tel" maxlength="20">
+    <label>Seu aniversário</label>
+    <div class="row"><select id="rD" aria-label="Dia do aniversário"></select><select id="rM" aria-label="Mês do aniversário"></select></div>
+    <div class="btns"><button class="gold" type="submit" id="bRec">Recuperar</button><button class="alt" type="button" id="bVoltar">Voltar</button></div>
+    <div id="rErr" class="msg err" hidden></div>
+  </form>
+</div>
+
+<!-- EQUIPE -->
+<div id="equipe" hidden>
+  <section id="ePin" class="panel" hidden>
+    <h2>Tela da equipe</h2>
+    <form id="fPin" novalidate>
+      <label for="pin">PIN da equipe</label>
+      <input id="pin" type="password" inputmode="numeric" autocomplete="off" maxlength="8">
+      <div class="btns"><button type="submit" id="bPin">Entrar</button></div>
+    </form>
+    <div id="pinMsg" class="msg err" hidden></div>
+  </section>
+
+  <div id="eTela" hidden>
+    <section class="panel">
+      <h2>Ler o cartão do cliente</h2>
+      <div class="btns">
+        <button type="button" id="bFoto">Escanear QR (foto)</button>
+        <button type="button" class="alt" id="bCam">Câmera ao vivo</button>
+      </div>
+      <input type="file" id="foto" accept="image/*" capture="environment" hidden>
+      <video id="vid" playsinline muted hidden></video>
+      <button type="button" class="alt" id="bCamStop" hidden style="margin-top:8px">Fechar câmera</button>
+      <p class="note">Também dá para ler com a câmera normal do celular da casa: o cartão abre direto aqui.</p>
+      <label for="busca">Ou busque por nome, código ou WhatsApp</label>
+      <form id="fBusca" class="row" novalidate><input id="busca" type="search" autocomplete="off"><button type="submit" class="alt" style="flex:none">Buscar</button></form>
+      <ul class="list" id="resBusca"></ul>
+      <div id="eMsg" class="msg" hidden></div>
+    </section>
+
+    <section id="sel" class="panel" hidden>
+      <h2 id="sNome"></h2>
+      <div class="stamps" id="sStamps"></div>
+      <div class="big" id="sCont" style="text-align:center"></div>
+      <div class="prize" id="sPrize" hidden></div>
+      <div class="prize" id="sPres" hidden></div>
+      <div class="btns">
+        <button type="button" id="bVisita">Carimbar visita</button>
+        <button type="button" class="alt" id="bAmigo">+1 por amigo</button>
+        <button type="button" class="gold" id="bPastel">Entregar pastel de nata</button>
+        <button type="button" class="gold" id="bPresente" hidden>Entregar presente de volta</button>
+        <button type="button" class="alt" id="bDesfazer">Desfazer a última de hoje</button>
+      </div>
+      <div class="facts" id="sFacts"></div>
+    </section>
+
+    <section class="panel">
+      <h2>QR da casa</h2>
+      <p class="note">Imprima e leve com a conta. Ele abre a página onde o cliente faz o cartão. Não carimba nada sozinho.</p>
+      <div class="qr" id="casaQr"></div>
+      <div class="btns"><button type="button" class="alt" id="bSair">Sair da tela da equipe</button></div>
+    </section>
+  </div>
+</div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
+<script>
+(function () {
+  // Endereço do programa na planilha do cartão fidelidade (termina em /exec)
+  var URL_APP = 'https://script.google.com/macros/s/AKfycbz0IdNKUKfMoidnB9ZCkBLdC0J-648LViaKVQ2UWSDAIsVOZaC0LOKGpYdlCA3-CT_5/exec';
+  var LINK = 'https://tabernalusitana.com.br/cartao';
+  var K_CLI = 'taberna-cartao', K_PIN = 'taberna-cartao-pin';
+  var MESES = ['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+  var $ = function (id) { return document.getElementById(id); };
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); };
+  var ls = { get: function (k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } },
+             set: function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} },
+             del: function (k) { try { localStorage.removeItem(k); } catch (e) {} } };
+
+  function api(corpo) {
+    var c = new AbortController(), t = setTimeout(function () { c.abort(); }, 25000);
+    return fetch(URL_APP, { method: 'POST', body: JSON.stringify(corpo), signal: c.signal })
+      .then(function (r) { return r.json(); })
+      .catch(function () { return { ok: false, erro: 'Sem conexão agora. Tente de novo em instantes.' }; })
+      .finally(function () { clearTimeout(t); });
+  }
+  function qrSvg(text) {
+    if (!window.qrcode) return '<p style="color:#123766;text-align:center">QR indisponível agora. Recarregue a página.</p>';
+    var q = qrcode(0, 'M'); q.addData(text); q.make();
+    var n = q.getModuleCount(), m = 2, s = n + m * 2, d = '';
+    for (var r = 0; r < n; r++) for (var c = 0; c < n; c++) if (q.isDark(r, c)) d += 'M' + (c + m) + ' ' + (r + m) + 'h1v1h-1z';
+    return '<svg viewBox="0 0 ' + s + ' ' + s + '" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges" role="img" aria-label="QR Code"><rect width="' + s + '" height="' + s + '" fill="#fff"/><path d="' + d + '" fill="#000"/></svg>';
+  }
+  function stamps(n, meta) { var h = ''; for (var i = 0; i < meta; i++) h += '<div class="st' + (i < Math.min(n, meta) ? ' on' : '') + '">' + (i + 1) + '</div>'; return h; }
+  function codigoDe(txt) {
+    txt = String(txt || '').trim();
+    var m = txt.match(/#c-([A-Z0-9]{6})\b/i) || txt.match(/^([A-Z0-9]{6})$/i);
+    return m ? m[1].toUpperCase() : '';
+  }
+  function preencherDatas(dIds, mIds) {
+    var dias = '<option value="">Dia</option>', meses = '<option value="">Mês</option>';
+    for (var i = 1; i <= 31; i++) dias += '<option>' + String(i).padStart(2, '0') + '</option>';
+    MESES.forEach(function (m, i) { meses += '<option value="' + String(i + 1).padStart(2, '0') + '">' + m + '</option>'; });
+    dIds.forEach(function (i) { $(i).innerHTML = dias; }); mIds.forEach(function (i) { $(i).innerHTML = meses; });
+  }
+  var dm = function (d, m) { return d && m ? d + '/' + m : ''; };
+  var fmt = function (s) { return s ? String(s).split('-').reverse().join('/') : 'nunca'; };
+
+  var hashCod = codigoDe(location.hash);
+  var pinSalvo = ls.get(K_PIN);
+  if (location.hash === '#equipe' || (hashCod && pinSalvo)) equipe(); else cliente();
+
+  // ---------------- CLIENTE ----------------
+  function cliente() {
+    $('cliente').hidden = false;
+    preencherDatas(['nascD', 'anivD', 'rD'], ['nascM', 'anivM', 'rM']);
+    var meu = ls.get(K_CLI);
+    if (!meu && hashCod) meu = { codigo: hashCod };
+    var so = function (id) { ['meuCartao', 'fCad', 'fRec'].forEach(function (x) { $(x).hidden = x !== id; }); window.scrollTo(0, 0); };
+
+    function mostrar() {
+      so('meuCartao');
+      $('cNome').textContent = meu.nome || 'Seu cartão';
+      $('cQr').innerHTML = qrSvg(LINK + '#c-' + meu.codigo);
+      $('cCod').textContent = meu.codigo;
+      $('cCont').textContent = 'Carregando seus carimbos…';
+      api({ acao: 'ver', codigo: meu.codigo }).then(function (r) {
+        if (!r.ok) { $('cCont').textContent = r.erro === 'nao_encontrado' ? 'Não achei este cartão. Fale com a equipe.' : 'Não consegui ver seus carimbos agora.'; return; }
+        if (!meu.nome) { meu.nome = r.nome; $('cNome').textContent = r.nome; }
+        $('cStamps').innerHTML = stamps(r.carimbos, r.meta);
+        $('cCont').textContent = r.carimbos + (r.carimbos === 1 ? ' carimbo' : ' carimbos') + ' de ' + r.meta;
+        var p = [];
+        if (r.carimbos >= r.meta) p.push('Seu pastel de nata está liberado. Peça na sua visita!');
+        if (r.presente) p.push('Presente de volta esperando por você: ' + r.presente + '.');
+        $('cPrize').hidden = !p.length; $('cPrize').textContent = p.join(' ');
+      });
+    }
+    function formulario() {
+      so('fCad');
+      $('fTit').textContent = meu && meu.nome ? 'Meus dados' : 'Faça seu cartão';
+      $('bCriar').textContent = meu && meu.nome ? 'Salvar' : 'Criar meu cartão';
+      if (meu && meu.nome) {
+        $('nome').value = meu.nome; $('tel').value = meu.tel || '';
+        var n = (meu.nasc || '/').split('/'), a = (meu.aniv || '/').split('/');
+        $('nascD').value = n[0] || ''; $('nascM').value = n[1] || ''; $('anivD').value = a[0] || ''; $('anivM').value = a[1] || '';
+        $('promo').checked = !!meu.promo;
+      }
+    }
+    $('bEditar').onclick = formulario;
+    $('bJaTenho').onclick = function () { so('fRec'); };
+    $('bVoltar').onclick = function () { meu && meu.codigo ? mostrar() : formulario(); };
+
+    $('fCad').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var erro = function (t) { $('cErr').hidden = !t; $('cErr').textContent = t || ''; };
+      var nome = $('nome').value.trim(), tel = $('tel').value.replace(/\D/g, '');
+      var nasc = dm($('nascD').value, $('nascM').value), aniv = dm($('anivD').value, $('anivM').value);
+      var meio = function (a, b) { return !!$(a).value !== !!$(b).value; };
+      if (!nome) return erro('Escreva seu nome.');
+      if (tel.length < 10) return erro('Coloque o WhatsApp com DDD.');
+      if (!nasc) return erro('Escolha o dia e o mês do seu aniversário.');
+      if (meio('anivD', 'anivM')) return erro('Escolha o dia e o mês do aniversário de casamento ou namoro, ou deixe os dois em branco.');
+      erro(''); $('bCriar').disabled = true;
+      var dados = { nome: nome, tel: tel, nasc: nasc, aniv: aniv, promo: $('promo').checked };
+      api(Object.assign({ acao: 'cadastrar', codigo: meu && meu.codigo || '' }, dados)).then(function (r) {
+        $('bCriar').disabled = false;
+        if (!r.ok) return erro(r.erro || 'Não consegui salvar. Tente de novo.');
+        meu = Object.assign({ codigo: r.codigo }, dados); ls.set(K_CLI, meu); mostrar();
+      });
+    });
+    $('fRec').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var erro = function (t) { $('rErr').hidden = !t; $('rErr').textContent = t || ''; };
+      var tel = $('rTel').value.replace(/\D/g, ''), nasc = dm($('rD').value, $('rM').value);
+      if (tel.length < 10 || !nasc) return erro('Coloque o WhatsApp com DDD e o dia e mês do aniversário.');
+      erro(''); $('bRec').disabled = true;
+      api({ acao: 'recuperar', tel: tel, nasc: nasc }).then(function (r) {
+        $('bRec').disabled = false;
+        if (!r.ok) return erro(r.erro || 'Não consegui agora. Tente de novo.');
+        meu = { codigo: r.codigo, nome: r.nome, tel: r.tel, nasc: r.nasc, aniv: r.aniv, promo: r.promo }; ls.set(K_CLI, meu); mostrar();
+      });
+    });
+    meu && meu.codigo ? mostrar() : formulario();
+  }
+
+  // ---------------- EQUIPE ----------------
+  function equipe() {
+    $('equipe').hidden = false;
+    $('sub').textContent = 'Cartão fidelidade · tela da equipe';
+    var pin = pinSalvo, atual = null;
+    var avisar = function (t, cls) { var el = $('eMsg'); el.hidden = !t; el.textContent = t || ''; el.className = 'msg' + (cls ? ' ' + cls : ''); };
+
+    function entrar() {
+      $('ePin').hidden = true; $('eTela').hidden = false;
+      $('casaQr').innerHTML = qrSvg(LINK);
+      if (hashCod) abrir(hashCod);
+    }
+    if (pin) entrar(); else $('ePin').hidden = false;
+    $('fPin').addEventListener('submit', function (e) {
+      e.preventDefault(); $('bPin').disabled = true;
+      var p = $('pin').value.trim();
+      api({ acao: 'entrar', pin: p }).then(function (r) {
+        $('bPin').disabled = false;
+        if (!r.ok) { $('pinMsg').hidden = false; $('pinMsg').textContent = r.erro; return; }
+        pin = p; ls.set(K_PIN, p); $('pin').value = ''; entrar();
+      });
+    });
+    $('bSair').onclick = function () { ls.del(K_PIN); location.hash = ''; location.reload(); };
+
+    function chamar(corpo) {
+      corpo.pin = pin;
+      return api(corpo).then(function (r) {
+        if (!r.ok && /PIN/.test(r.erro || '')) { ls.del(K_PIN); }
+        return r;
+      });
+    }
+    function abrir(cod) {
+      avisar('Abrindo o cartão…');
+      chamar({ acao: 'abrir', codigo: cod }).then(function (r) {
+        if (!r.ok) { avisar(r.erro, 'err'); return; }
+        avisar(''); mostrar(r.cartao);
+        $('sel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    }
+    function mostrar(c) {
+      atual = c; $('sel').hidden = false;
+      var premios = Math.floor(c.carimbos / c.meta);
+      $('sNome').textContent = c.nome + ' · ' + c.codigo;
+      $('sStamps').innerHTML = stamps(c.carimbos, c.meta);
+      $('sCont').textContent = c.carimbos + (c.carimbos === 1 ? ' carimbo' : ' carimbos') + ' de ' + c.meta;
+      $('sPrize').hidden = !premios;
+      $('sPrize').textContent = premios === 1 ? 'Pastel de nata liberado.' : premios + ' pastéis de nata liberados.';
+      $('sPres').hidden = !c.presente; $('sPres').textContent = 'Presente de volta: ' + c.presente;
+      $('bVisita').disabled = c.visitouHoje; $('bVisita').textContent = c.visitouHoje ? 'Visita de hoje já carimbada' : 'Carimbar visita';
+      $('bAmigo').disabled = !c.visitouHoje || c.amigosHoje >= c.maxExtras;
+      $('bAmigo').textContent = c.visitouHoje ? '+1 por amigo (' + c.amigosHoje + ' de ' + c.maxExtras + ' hoje)' : '+1 por amigo (carimbe a visita antes)';
+      $('bPastel').disabled = !premios;
+      $('bPresente').hidden = !c.presente;
+      var f = [['Visitas', c.visitas], ['Pastéis já dados', c.pasteis], ['Última visita', fmt(c.ultima)], ['Cadastro', fmt(c.cadastro)],
+               ['Aniversário', c.nasc || 'não informado'], ['Casamento ou namoro', c.aniv || 'não informado'], ['Convites e promoções', c.promo ? 'aceita' : 'não aceita']];
+      $('sFacts').innerHTML = f.map(function (x) { return '<div><span>' + esc(x[0]) + '</span>' + esc(x[1]) + '</div>'; }).join('');
+    }
+    function acao(nome) {
+      if (!atual) return;
+      var bs = ['bVisita', 'bAmigo', 'bPastel', 'bPresente', 'bDesfazer'];
+      bs.forEach(function (b) { $(b).disabled = true; });
+      avisar('Salvando…');
+      chamar({ acao: nome, codigo: atual.codigo }).then(function (r) {
+        $('bDesfazer').disabled = false;
+        if (r.cartao) mostrar(r.cartao); else if (atual) mostrar(atual);
+        if (!r.ok) { avisar(r.erro, 'err'); return; }
+        var c = r.cartao, extra = c.carimbos >= c.meta && nome !== 'pastel' ? ' Pastel de nata liberado!' : '';
+        avisar(r.feito + '. ' + c.nome + ' tem ' + c.carimbos + ' de ' + c.meta + '.' + extra, 'ok');
+      });
+    }
+    $('bVisita').onclick = function () { acao('visita'); };
+    $('bAmigo').onclick = function () { acao('amigo'); };
+    $('bPastel').onclick = function () { acao('pastel'); };
+    $('bPresente').onclick = function () { acao('presente'); };
+    $('bDesfazer').onclick = function () { acao('desfazer'); };
+
+    $('fBusca').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var q = $('busca').value.trim(); if (q.length < 2) return;
+      $('resBusca').innerHTML = '<li class="note">Buscando…</li>';
+      chamar({ acao: 'buscar', q: q }).then(function (r) {
+        if (!r.ok) { $('resBusca').innerHTML = ''; avisar(r.erro, 'err'); return; }
+        $('resBusca').innerHTML = r.lista.length ? r.lista.map(function (c) {
+          return '<li><span>' + esc(c.nome) + ' · ' + esc(c.codigo) + (c.final ? ' · final ' + esc(c.final) : '') + '</span><button type="button" class="alt" data-c="' + esc(c.codigo) + '">Abrir</button></li>';
+        }).join('') : '<li class="note">Nenhum cartão encontrado.</li>';
+      });
+    });
+    $('resBusca').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b && b.dataset.c) abrir(b.dataset.c); });
+
+    // leitura por foto ou câmera
+    function lerImagem(src, w, h) {
+      var cv = document.createElement('canvas'), k = Math.min(1, 1200 / Math.max(w, h));
+      cv.width = Math.round(w * k); cv.height = Math.round(h * k);
+      var ctx = cv.getContext('2d', { willReadFrequently: true }); ctx.drawImage(src, 0, 0, cv.width, cv.height);
+      var d = ctx.getImageData(0, 0, cv.width, cv.height);
+      return window.jsQR ? jsQR(d.data, cv.width, cv.height) : null;
+    }
+    function tratar(r) {
+      var cod = r ? codigoDe(r.data) : '';
+      if (!r) avisar('Não li o QR. Tente de novo mais perto e com a tela do cliente mais clara, ou busque pelo nome.', 'err');
+      else if (!cod) avisar('Esse QR não é um cartão da Taberna.', 'err');
+      else abrir(cod);
+    }
+    $('bFoto').onclick = function () { $('foto').click(); };
+    $('foto').addEventListener('change', function () {
+      var f = $('foto').files[0]; if (!f) return;
+      if (!window.jsQR) { avisar('O leitor de QR não carregou. Recarregue a página ou use a busca.', 'err'); return; }
+      var img = new Image(), url = URL.createObjectURL(f);
+      img.onload = function () { var r = lerImagem(img, img.naturalWidth, img.naturalHeight); URL.revokeObjectURL(url); $('foto').value = ''; tratar(r); };
+      img.onerror = function () { URL.revokeObjectURL(url); avisar('Não consegui abrir a foto.', 'err'); };
+      img.src = url;
+    });
+    var stream = null, loop = 0;
+    function pararCam() { cancelAnimationFrame(loop); if (stream) stream.getTracks().forEach(function (t) { t.stop(); }); stream = null; $('vid').hidden = true; $('bCamStop').hidden = true; }
+    $('bCamStop').onclick = pararCam;
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) $('bCam').hidden = true;
+    $('bCam').onclick = function () {
+      if (!window.jsQR) { avisar('O leitor de QR não carregou. Use a busca.', 'err'); return; }
+      navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } }).then(function (s) {
+        stream = s; var v = $('vid'); v.srcObject = s; v.hidden = false; $('bCamStop').hidden = false;
+        return v.play().then(function () {
+          var t = 0;
+          var tick = function (ts) {
+            if (!stream) return;
+            if (ts - t > 250 && v.videoWidth) { t = ts; var r = lerImagem(v, v.videoWidth, v.videoHeight); if (r && codigoDe(r.data)) { pararCam(); tratar(r); return; } }
+            loop = requestAnimationFrame(tick);
+          };
+          loop = requestAnimationFrame(tick);
+        });
+      }).catch(function () { pararCam(); $('bCam').hidden = true; avisar('A câmera ao vivo não abriu aqui. Use Escanear QR (foto).', 'err'); });
+    };
+  }
+
+  addEventListener('hashchange', function () { location.reload(); });
+})();
+</script>
+</body>
+</html>
